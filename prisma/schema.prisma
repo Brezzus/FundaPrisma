@@ -1,39 +1,37 @@
 generator client {
-  provider = "prisma-client-js"
+    provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "mysql"
-  url      = env("DATABASE_URL")
+    provider = "mysql"
+    url      = env("DATABASE_URL")
 }
 
 enum Role {
-  USER
-  ADMIN
+    USER
+    ADMIN
 }
 
-// Comando: npx prisma db push - para criar a tabela no banco de dados
-// Comando: npx prisma db pull - para atualizar o schema.prisma com as tabelas do banco de dados
 model User {
-  id        Int      @id @default(autoincrement())
-  name      String
-  email     String   @unique
-  status    Boolean  @default(true)
-  role      Role     @default(USER)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  posts     Post[]
+    id       Int      @id @default(autoincrement())
+    nome     String
+    email    String   @unique
+    status   Boolean  @default(true)
+    role     Role     @default(USER)
+    createAt DateTime @default(now())
+    updateAt DateTime @updatedAt
+    posts     Post[]
 
-  @@map("users") // Mapeia a tabela para "users" no banco de dados
+    @@map("users")
 }
 
 model Post {
-  id       Int     @id @default(autoincrement())
-  title    String
-  subtitle String?
-  content  String
-  userId   Int     @map("user_id") // Mapeia a coluna para "user_id" no banco de dados
-  user     User    @relation(fields: [userId], references: [id])
+    id       Int     @id @default(autoincrement())
+    title    String
+    subtitle String?
+    content  String
+    userId   Int  @map("user_id")
+    user     User   @relation(fields: [userId], references: [id])
 
-  @@map("posts") // Mapeia a tabela para "posts" no banco de dados
+    @@map("posts")
 }
