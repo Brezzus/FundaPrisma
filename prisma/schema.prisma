@@ -14,7 +14,7 @@ enum Role {
 
 model User {
     id       Int      @id @default(autoincrement())
-    nome     String
+    name     String
     email    String   @unique
     status   Boolean  @default(true)
     role     Role     @default(USER)

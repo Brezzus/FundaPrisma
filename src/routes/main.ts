@@ -9,11 +9,9 @@ mainRouter.get('/ping', (req, res) => {
 });
 
 mainRouter.post('/user', async (req, res) => {
-    const user = await prisma.user.create({
-        data: {
-            name: 'João banana',
-            email: 'joao.banana@exemplo.com'
-        }
+    const user = await createUser({
+            name:'João banana',
+            email:'joao.banana@exemplo.com' 
     })
 
     res.json(user)
