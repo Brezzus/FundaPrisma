@@ -1,23 +1,26 @@
 import { Prisma } from "@prisma/client"
 import { prisma } from "../libs/prisma"
-import { error } from "console"
 
+
+
+/*
 type CreateUserprops = {
     name: string
     email: string
 }
+*/
 
-export const createUser = async ({ name, email }: CreateUserprops) => {
+export const createUser = async (data: Prisma.UserCreateInput) => {
     try {
+        /*
         const user = await prisma.user.create({
-            data: {
-                name,
-                email
-            }
+            data
         })
 
         return user
-    } catch (error: any) {
+        */
+       return await prisma.user.create ({ data })
+    } catch (error) {
 
         if (error instanceof Prisma.PrismaClientKnownRequestError) {
             if (error.code === 'P2002') {
@@ -25,8 +28,17 @@ export const createUser = async ({ name, email }: CreateUserprops) => {
                 return false
             }
         }
+    }
+}
 
-        console.log('error  creating user:', error)
-        console.log('error code', error.code)
+export const createUsers = async (users: Prisma.UserCreateInput[]) => {
+    try {
+  return await prisma.user.createMany({
+        data: users,
+        skipDuplicates: true
+    })
+    } catch (error) {
+        console.log('Error creating users:', error)
+        return false
     }
 }
