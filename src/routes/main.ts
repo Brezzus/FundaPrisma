@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { prisma } from '../libs/prisma'
-import { createUser, createUsers, getAllUsers } from "../services/user"
+import { createUser, createUsers, getAllUsers, getUserByEmail } from "../services/user"
 import { error } from 'console';
 
 export const mainRouter = Router();
@@ -48,5 +48,14 @@ mainRouter.get('/users', async (requestAnimationFrame, res) => {
         res.json ({ users })
     } else {
         res.status(500).json({ error:'Error fetching user'})
+    }
+})
+
+mainRouter.get ('/user', async (req, res) => {
+    const user = await getUserByEmail('drakenate@exemplo.com')
+    if (user) {
+        res.json({ user })
+    }else{
+        res.status(404).json({ error: 'User not found' })
     }
 })

@@ -19,7 +19,7 @@ export const createUser = async (data: Prisma.UserCreateInput) => {
 
         return user
         */
-       return await prisma.user.create ({ data })
+        return await prisma.user.create({ data })
     } catch (error) {
 
         if (error instanceof Prisma.PrismaClientKnownRequestError) {
@@ -33,10 +33,10 @@ export const createUser = async (data: Prisma.UserCreateInput) => {
 
 export const createUsers = async (users: Prisma.UserCreateInput[]) => {
     try {
-  return await prisma.user.createMany({
-        data: users,
-        skipDuplicates: true
-    })
+        return await prisma.user.createMany({
+            data: users,
+            skipDuplicates: true
+        })
     } catch (error) {
         console.log('Error creating users:', error)
         return false
@@ -55,6 +55,23 @@ export const getAllUsers = async () => {
         })
     } catch (error) {
         console.log('Error fetching users', error)
+        return false
+    }
+}
+
+export const getUserByEmail = async (email: string) => {
+    try {
+        return await prisma.user.findUnique({
+            where: { email },
+            select: {
+                id: true,
+                name: true,
+                email: true,
+                status: true,
+            }
+        })
+    } catch (error) {
+        console.log('Error fetching user by email', error)
         return false
     }
 }
